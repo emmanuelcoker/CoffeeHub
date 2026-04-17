@@ -1,0 +1,1 @@
+export type AppKeyboardTypes = 'default' | 'email-address' | 'numeric' | 'phone-pad'
