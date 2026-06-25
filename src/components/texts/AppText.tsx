@@ -1,4 +1,4 @@
-import { StyleSheet, Text, TextProps, TextStyle, View } from 'react-native'
+import { StyleProp, StyleSheet, Text, TextProps, TextStyle, View } from 'react-native'
 import React from 'react'
 import { s } from 'react-native-size-matters'
 import { AppColors } from '../../styles/colors'
@@ -6,7 +6,7 @@ import { AppColors } from '../../styles/colors'
 
 interface AppTextProps extends TextProps {
   children: React.ReactNode
-  style?: TextStyle | TextStyle[]
+  style?: StyleProp<TextStyle>
   variant?: 'bold' | 'medium'
 }
 

@@ -1,5 +1,6 @@
 export const AppColors = {
   primary: '#c67c4e', 
+  primary_light: '#F9F2ED',
   white: '#fff',
   black: '#000',
   bgColor: '#111111',
@@ -13,5 +14,6 @@ export const AppColors = {
   red: '#ED5151',
   placeHolderColor: '#A2A2A2',
   textFieldBg: '#313131',
-  textFieldBg2: '#111111'
+  textFieldBg2: '#111111',
+  yellow: '#FBBE21'
 }

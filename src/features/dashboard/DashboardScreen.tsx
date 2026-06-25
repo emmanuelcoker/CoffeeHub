@@ -13,7 +13,8 @@ import { useEffect, useState } from 'react'
 import { useCoffeeCategories, useCoffees } from '@/src/hooks/coffee'
 import CoffeeItemCard from '@/src/components/card/CoffeeItemCard'
 import { useRouter } from 'expo-router'
-import { Coffee } from '@/src/core/data/repository/product/CoffeeRepository'
+import { Coffee } from '@/src/models/Coffee'
+import FilterBottomSheet, { FilterOptions } from '@/src/components/bottomsheet/FilterBottomSheet'
 
 export default function Dashboard () {
   const router = useRouter()
@@ -21,17 +22,24 @@ export default function Dashboard () {
   const {
     data: coffeeCategories,
     isLoading: isLoadingCoffeeCategory,
-    error
+    error,
+     refetch: refetchCategories,
+    isFetching: isFetchingCategories
   } = useCoffeeCategories()
 
   const {
     data: coffees,
     isLoading: isLoadingCoffees,
-    error: coffeesError
+    error: coffeesError,
+    refetch,
+    isFetching
   } = useCoffees()
 
   const [selectedOption, setSelectedOption] = useState('')
   const [filteredCoffees, setFilteredCoffees] = useState<Coffee[]>([])
+  const [searchQuery, setSearchQuery] = useState('')
+  const [showFilter, setShowFilter] = useState(false)
+  const [activeFilters, setActiveFilters] = useState<FilterOptions | null>(null)
 
   useEffect(() => {
     if (coffeeCategories && coffeeCategories.length > 0) {
@@ -39,18 +47,43 @@ export default function Dashboard () {
     }
   }, [coffeeCategories])
 
+  const handleRefresh = async () => {
+    await refetch()
+    await refetchCategories()
+  }
+
   useEffect(() => {
     if (coffees && coffees.length) {
-      console.log('data', coffees)
-      const data = coffees.filter(coffee =>
+      let data = coffees.filter(coffee =>
         selectedOption === 'All Coffee'
           ? true
           : coffee.category.title == selectedOption
       )
-      console.log('filtered data', data)
+
+      // Apply search
+      if (searchQuery.trim()) {
+        const query = searchQuery.toLowerCase()
+        data = data.filter(coffee =>
+          coffee.title.toLowerCase().includes(query) ||
+          coffee.description.toLowerCase().includes(query)
+        )
+      }
+
+      // Apply filters
+      if (activeFilters) {
+        if (activeFilters.category !== 'All Coffee') {
+          data = data.filter(coffee => coffee.category.title === activeFilters.category)
+        }
+        data = data.filter(coffee =>
+          coffee.price >= activeFilters.minPrice &&
+          coffee.price <= activeFilters.maxPrice &&
+          coffee.stars >= activeFilters.minRating
+        )
+      }
+
       setFilteredCoffees(data)
     }
-  }, [coffees, selectedOption])
+  }, [coffees, selectedOption, searchQuery, activeFilters])
 
   return (
     <>
@@ -84,8 +117,8 @@ export default function Dashboard () {
             <View style={styles.searchFieldContainer}>
               <View style={{ flex: 1 }}>
                 <AppTextInput
-                  value=''
-                  onChangeText={() => {}}
+                  value={searchQuery}
+                  onChangeText={setSearchQuery}
                   placeholder='Search coffee'
                   secureTextEntry={false}
                   keyboardType='default'
@@ -100,9 +133,12 @@ export default function Dashboard () {
                 />
               </View>
 
-              <View style={styles.filterIconContainer}>
+              <TouchableOpacity
+                style={styles.filterIconContainer}
+                onPress={() => setShowFilter(true)}
+              >
                 <Ionicons name='filter' size={s(20)} color={AppColors.white} />
-              </View>
+              </TouchableOpacity>
             </View>
 
             {/* Promo Banner */}
@@ -113,7 +149,7 @@ export default function Dashboard () {
         </View>
 
         {/* Badge Selector Slider */}
-        <View style={{ marginTop: vs(80) }}>
+        <View style={{ marginTop: vs(12) }}>
           <BadgeSelectorSlider
             options={
               coffeeCategories
@@ -129,6 +165,8 @@ export default function Dashboard () {
           data={filteredCoffees}
           horizontal={false}
           numColumns={2}
+          onRefresh={handleRefresh}
+          refreshing={isFetching || isFetchingCategories}
           columnWrapperStyle={{
             justifyContent: 'space-between',
             gap: s(16),
@@ -158,6 +196,17 @@ export default function Dashboard () {
           }}
         />
       </AppSafeView>
+
+      <FilterBottomSheet
+        visible={showFilter}
+        categories={
+          coffeeCategories
+            ? coffeeCategories.map(c => c.title)
+            : []
+        }
+        onDismiss={() => setShowFilter(false)}
+        onApply={(filters) => setActiveFilters(filters)}
+      />
     </>
   )
 }
@@ -168,14 +217,14 @@ const styles = StyleSheet.create({
     backgroundColor: AppColors.white
   },
   headingContainer: {
-    height: vs(280),
+    height: vs(260),
     width: '100%'
   },
   background: {
-    height: vs(280),
+    height: vs(260),
     width: '100%',
     padding: sharedPaddingHorizontal,
-    paddingVertical: vs(60)
+    paddingVertical: vs(20)
   },
   searchFieldContainer: {
     flexDirection: 'row',
@@ -222,7 +271,7 @@ const styles = StyleSheet.create({
   },
   promoBannerContainer: {
     position: 'absolute',
-    bottom: vs(-70),
+    bottom: vs(20),
     left: sharedPaddingHorizontal,
     right: sharedPaddingHorizontal
   }

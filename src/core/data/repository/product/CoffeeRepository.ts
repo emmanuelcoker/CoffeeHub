@@ -1,22 +1,12 @@
-export interface Coffee {
-    id: string,
-    title: string,
-    description: string,
-    price: number,
-    image: string,
-    category: CoffeeCategory,
-    stars: number,
-}
+import { Coffee } from "@/src/models/Coffee";
+import { CoffeeCategory } from "@/src/models/CoffeeCategory";
+import { ApiResponse, Result } from "@/src/core/network/ApiResponse";
 
-export interface CoffeeCategory {
-    id: string,
-    title: string,
-}
 
 export interface CoffeeRepository {
-    getCoffees(): Promise<Coffee[]>;
+    getCoffees(): Promise<Result<ApiResponse<Coffee[]>>>;
 
-    getCoffeeCategories(): Promise<CoffeeCategory[]>;
+    getCoffeeCategories(): Promise<Result<ApiResponse<CoffeeCategory[]>>>;
 
-    getCoffeeById(id: string): Promise<Coffee | null>;
+    getCoffeeById(id: string): Promise<Result<ApiResponse<Coffee>>>;
 }

@@ -13,6 +13,37 @@ export const commonStyles = StyleSheet.create({
 
     //Android Shadow
     elevation: 5
+  },
+
+  selectedChipStyle: {
+    width: s(96),
+    height: s(41),
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: AppColors.primary_light,
+    borderColor: AppColors.primary,
+    borderWidth: 1,
+    borderRadius: s(12),
+    paddingHorizontal: s(12),
+    paddingVertical: s(6)
+  },
+  unSelectedChipStyle: {
+    width: s(96),
+    height: s(41),
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: AppColors.white,
+    borderColor: AppColors.medGray,
+    borderWidth: 1,
+    borderRadius: s(12),
+    paddingHorizontal: s(12),
+    paddingVertical: s(6)
+  },
+  selectedTabStyle: {
+    backgroundColor: AppColors.primary
+  },
+  unSelectedTabStyle: {
+    backgroundColor: 'transparent'
   }
 })
 
@@ -34,5 +65,23 @@ export const textStyles = StyleSheet.create({
     width: '100%',
     paddingHorizontal: s(20),
     textAlign: 'center'
+  },
+  selectedChipTextStyle: {
+    fontSize: s(14),
+    lineHeight: s(20),
+    fontWeight: '600',
+    color: AppColors.primary
+  },
+  unselectedChipTextStyle: {
+    fontSize: s(14),
+    lineHeight: s(20),
+    fontWeight: '600',
+    color: AppColors.textFieldBg2
+  },
+  selectedTabTextStyle: {
+    color: AppColors.white
+  },
+  unSelectedTabTextStyle: {
+    color: AppColors.textFieldBg2
   }
 })

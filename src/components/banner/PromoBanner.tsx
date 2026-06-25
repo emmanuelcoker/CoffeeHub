@@ -46,7 +46,7 @@ export default PromoBanner
 const styles = StyleSheet.create({
   container: {
     width: '100%',
-    height: vs(140),
+    height: vs(100),
     backgroundColor: AppColors.primary,
     borderRadius: s(15)
   },

@@ -57,7 +57,7 @@ export default AppButton
 const styles = StyleSheet.create({
   button: {
     width: '100%',
-    height: vs(40),
+    height: vs(45),
     justifyContent: 'center',
     alignItems: 'center',
     alignSelf: 'center',

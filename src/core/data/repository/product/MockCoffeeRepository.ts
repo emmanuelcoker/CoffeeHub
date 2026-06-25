@@ -1,13 +1,18 @@
-import { Coffee, CoffeeCategory, CoffeeRepository } from './CoffeeRepository'
+import { Coffee } from '@/src/models/Coffee'
+import { CoffeeRepository } from './CoffeeRepository'
+import { CoffeeCategory } from '@/src/models/CoffeeCategory'
+import { ApiResponse, Result } from '@/src/core/network/ApiResponse'
+
+const delay = (ms: number) => new Promise(resolve => setTimeout(resolve, ms))
 
 class MockCoffeeRepository implements CoffeeRepository {
-  async getCoffees (): Promise<Coffee[]> {
-    await new Promise(resolve => setTimeout(resolve, 3000)) // Simulate network delay
+  async getCoffees (): Promise<Result<ApiResponse<Coffee[]>>> {
+    await delay(1500)
     const coffees: Coffee[] = [
       {
         id: '1',
         title: 'Caffe Mocha',
-        description: 'Deep foam',
+        description: 'Deep foam Lorem',
         price: 2.5,
         image: require('../../../../../assets/img/mocha.png'),
         category: {
@@ -65,11 +70,11 @@ class MockCoffeeRepository implements CoffeeRepository {
         stars: 4
       }
     ]
-    return coffees
+    return { kind: 'success', data: { status: true, message: 'Success', data: coffees } }
   }
 
-  async getCoffeeCategories (): Promise<CoffeeCategory[]> {
-    await new Promise(resolve => setTimeout(resolve, 3000)) // Simulate network delay
+  async getCoffeeCategories (): Promise<Result<ApiResponse<CoffeeCategory[]>>> {
+    await delay(3000)
     const categories: CoffeeCategory[] = [
       { id: '1', title: 'All Coffee' },
       {
@@ -93,13 +98,17 @@ class MockCoffeeRepository implements CoffeeRepository {
         title: 'Mocha'
       }
     ]
-    return categories
+    return { kind: 'success', data: { status: true, message: 'Success', data: categories } }
   }
 
-  async getCoffeeById (id: string): Promise<Coffee | null> {
-    const coffees = await this.getCoffees()
-    const coffee = coffees.find(coffee => coffee.id === id)
-    return coffee || null
+  async getCoffeeById (id: string): Promise<Result<ApiResponse<Coffee>>> {
+    const result = await this.getCoffees()
+    if (result.kind === 'error') return result
+    const coffee = result.data.data.find(c => c.id === id)
+    if (!coffee) {
+      return { kind: 'error', error: { message: 'Coffee not found', title: 'Error' } }
+    }
+    return { kind: 'success', data: { status: true, message: 'Success', data: coffee } }
   }
 }
 

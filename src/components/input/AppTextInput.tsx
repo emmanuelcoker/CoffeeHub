@@ -20,7 +20,10 @@ interface AppTextInputProps {
   leadingIcon?: React.ReactNode
   trailingIcon?: React.ReactNode
   borderColor?: string
+  numberOfLines?: number
   backgroundColor?: string
+  multiline?: boolean
+  returnKeyType?: 'done' | 'go' | 'next' | 'search' | 'send' | 'default'
 }
 
 const AppTextInput = ({
@@ -32,9 +35,12 @@ const AppTextInput = ({
   keyboardType,
   secureTextEntry = false,
   style,
+  numberOfLines = 1,
   borderColor = TEXT_BORDER_COLOR,
   backgroundColor = TEXT_INPUT_BG,
-  placeholderTextColor = TEXT_GRAY_COLOR
+  placeholderTextColor = TEXT_GRAY_COLOR,
+  multiline = false,
+  returnKeyType,
 }: AppTextInputProps) => {
   return (
     <View style={styles.container}>
@@ -59,9 +65,12 @@ const AppTextInput = ({
         secureTextEntry={secureTextEntry}
         onChangeText={onChangeText}
         value={value}
+        numberOfLines={numberOfLines}
         placeholder={placeholder}
         keyboardType={keyboardType}
         placeholderTextColor={placeholderTextColor}
+        multiline={multiline}
+        returnKeyType={returnKeyType}
       />
 
       {trailingIcon && (

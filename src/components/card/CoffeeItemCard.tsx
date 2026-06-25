@@ -2,11 +2,11 @@ import { Image, StyleSheet, Text, View } from 'react-native'
 import React from 'react'
 import { container } from '@/src/core/di/container'
 import { s, vs } from 'react-native-size-matters'
-import { Coffee } from '@/src/core/data/repository/product/CoffeeRepository'
 import { commonStyles } from '@/src/styles/sharedStyle'
 import { AppColors } from '@/src/styles/colors'
 import { Ionicons } from '@expo/vector-icons'
 import SimpleBadge from '../badge/SimpleBadge'
+import { Coffee } from '@/src/models/Coffee'
 
 const CoffeeItemCard = ({ coffee }: { coffee: Coffee }) => {
   return (

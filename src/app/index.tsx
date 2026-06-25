@@ -12,7 +12,11 @@ export default function App () {
   const router = useRouter()
 
   const handleGetStarted = () => {
-    router.push('/dashboard')
+    router.push('/auth/signup')
+  }
+
+  const handleSignIn = () => {
+    router.push('/auth/signin')
   }
 
   return (
@@ -40,8 +44,16 @@ export default function App () {
           <AppButton
             title='Get Started'
             backgroundColor={AppColors.primary}
-            style={{ borderRadius: s(10), height: vs(45) }}
+            style={{ borderRadius: s(10), height: vs(45), flex: 1, marginRight: s(10)}}
             onPress={handleGetStarted}
+          />
+
+           <AppButton
+            title='Sign In'
+            backgroundColor={AppColors.black}
+            textColor={AppColors.primary}
+            style={{ borderRadius: s(10), height: vs(45), borderWidth: s(1), borderColor: AppColors.primary, flex: 1}}
+            onPress={handleSignIn}
           />
         </View>
       </View>
@@ -79,8 +91,9 @@ const styles = StyleSheet.create({
   },
   button: {
     width: '100%',
-    marginHorizontal: s(20),
-    justifyContent: 'flex-end',
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
     marginBottom: vs(50),
     marginTop: vs(20)
   }
